@@ -20,7 +20,8 @@
 name: Platform Tests (internal)
 
 on:
-  # the default set (PLATFORM_DEFAULT_TESTS; v2, postgres, shared-fs)
+  push:
+    branches: [develop, main]
   pull_request:
     branches: [develop, main]
 
