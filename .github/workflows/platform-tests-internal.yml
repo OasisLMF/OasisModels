@@ -21,9 +21,9 @@ name: Platform Tests (internal)
 
 on:
   push:
-    branches: [develop, main]
+    branches: [main]
   pull_request:
-    branches: [develop, main]
+    branches: [main]
 
   workflow_dispatch:
     inputs:
