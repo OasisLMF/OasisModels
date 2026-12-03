@@ -1,0 +1,31 @@
+name: Model Conventions
+
+# Checks every model directory follows the shared layout (README.md, docker/, meta_data/,
+# keys_data/, model_data/, tests/test_N/ ...). Rules are documented in the root README.md
+# under "Adding or updating a model"; run locally with:
+#   python scripts/check_model_conventions.py
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-conventions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install pyyaml
+
+      - name: Check model conventions
+        run: python scripts/check_model_conventions.py
