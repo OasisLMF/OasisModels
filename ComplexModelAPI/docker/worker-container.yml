@@ -23,11 +23,11 @@ services:
         WORKER_IMG: ${WORKER_IMG:-coreoasis/model_worker:latest}
     environment:
       OASIS_MODEL_ID: ComplexModelAPI
-      OASIS_MODEL_SETTINGS_FILE: /home/worker/model/meta-data/model_settings.json
+      OASIS_MODEL_SETTINGS_FILE: /home/worker/model/meta_data/model_settings.json
     volumes:
       - ${OASIS_MODELS_ROOT:-../..}/ComplexModelAPI/complex_model_wrapper:/home/worker/model/complex_model_wrapper:ro
       - ${OASIS_MODELS_ROOT:-../..}/ComplexModelAPI/keys_data:/home/worker/model/keys_data:ro
-      - ${OASIS_MODELS_ROOT:-../..}/ComplexModelAPI/meta-data:/home/worker/model/meta-data:ro
+      - ${OASIS_MODELS_ROOT:-../..}/ComplexModelAPI/meta_data:/home/worker/model/meta_data:ro
       - ${OASIS_MODELS_ROOT:-../..}/ComplexModelAPI/model_data:/home/worker/model/model_data:ro
       - ${OASIS_MODELS_ROOT:-../..}/ComplexModelAPI/src:/home/worker/model/src:ro
       - ${OASIS_MODELS_ROOT:-../..}/ComplexModelAPI/docker/oasislmf.json:/home/worker/model/oasislmf.json:ro
