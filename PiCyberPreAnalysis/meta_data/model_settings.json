@@ -1,0 +1,9 @@
+{
+    "model_settings": {},
+    "lookup_settings": {
+        "supported_perils": [
+            {"id": "CSB", "desc": "Cyber: Security Breach"}
+        ]
+    },
+    "model_default_samples": 10
+}
