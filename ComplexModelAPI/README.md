@@ -25,7 +25,7 @@ ComplexModelAPI/
 ├── keys_data/                      # Model keys and versioning
 │   └── ModelVersion.csv
 ├── model_data/                     # Event data (events, occurrences, return periods)
-├── meta-data/
+├── meta_data/
 │   └── model_settings.json         # Model configuration
 └── tests/                          # Test cases
     └── test_1/                     # Example test with UK exposure data
