@@ -32,6 +32,9 @@ This is a version of the PiWind model which uses the complex model integreation 
 ## PiCyber (`PiCyber`)
 A cyber risk model built on the Oasis framework, using annual revenue as the exposure measure. It covers a single cyber peril with a standard vulnerability and area-peril lookup structure, making it a useful starting point for modelling cyber losses within the Oasis platform.
 
+## PiCyber Pre Analysis (`PiCyberPreAnalysis`)
+A copy of the PiCyber model with exposure pre-analysis and post-analysis hooks, used to test pre-analysis on accounts-only portfolios (no location file). The pre-analysis hook scales each account's `AnnualRevenue` and writes extra files to the input directory; the post-analysis hook checks those files reached the loss run (OasisPlatform#1502).
+
 ## PiWind Dtype (`PiWindDtype`)
 An integration test model for running PiWind with non-default data types (for example 8-byte integers, floats and area peril IDs, set through the `OASIS_INT`, `OASIS_FLOAT` and `OASIS_AREAPERIL_TYPE` environment variables).
 

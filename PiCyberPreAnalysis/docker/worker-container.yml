@@ -14,10 +14,11 @@ services:
     profiles: ["v1", "v2"]
     environment:
       OASIS_MODEL_ID: PiCyberPreAnalysis
+      OASIS_MODEL_SETTINGS_FILE: /home/worker/model/meta_data/model_settings.json
     volumes:
       - ${OASIS_MODELS_ROOT:-../..}/PiCyberPreAnalysis/keys_data:/home/worker/model/keys_data:ro
+      - ${OASIS_MODELS_ROOT:-../..}/PiCyberPreAnalysis/meta_data:/home/worker/model/meta_data:ro
       - ${OASIS_MODELS_ROOT:-../..}/PiCyberPreAnalysis/model_data:/home/worker/model/model_data:ro
       - ${OASIS_MODELS_ROOT:-../..}/PiCyberPreAnalysis/docker/oasislmf.json:/home/worker/model/oasislmf.json:ro
-      # pre-analysis hook, post-analysis check and the hook's settings
+      # pre-analysis hook and post-analysis check
       - ${OASIS_MODELS_ROOT:-../..}/PiCyberPreAnalysis/src:/home/worker/model/src:ro
-      - ${OASIS_MODELS_ROOT:-../..}/PiCyberPreAnalysis/docker/exposure_pre_analysis.json:/home/worker/model/exposure_pre_analysis.json:ro
