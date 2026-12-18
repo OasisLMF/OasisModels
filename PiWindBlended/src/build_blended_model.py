@@ -21,7 +21,7 @@ the placement weights are integer counts (the count mode of the blended areaperi
 Two ways of using those same positions and weights are emitted, selected by lookup config:
 
 - **blended**: one blended areaperil id per (postcode, peril), resolved per sample by the engine
-  through ``model_data/blended_areaperil_id.csv``.
+  through ``model_data/blended_areaperils.csv``.
 - **collapsed**: one postcode areaperil per (postcode, peril) whose footprint is the
   count-weighted mixture of its cells' hazard -- the aggregate-footprint method of PiWindPostcode,
   kept as the negative control.
@@ -206,7 +206,7 @@ def write_model_data(pos, grid_fp, vuln):
     for f in ('damage_bin_dict.bin', 'events_p.bin', 'occurrence_lt.bin', 'quantile.bin', 'returnperiods.bin'):
         shutil.copy(PIWIND / 'model_data' / f, DATA / f)
 
-    blended_table(pos).to_csv(DATA / 'blended_areaperil_id.csv', index=False)
+    blended_table(pos).to_csv(DATA / 'blended_areaperils.csv', index=False)
 
     fp = pd.concat([grid_fp, collapsed_footprint(pos, grid_fp)], ignore_index=True)
     fp = fp.sort_values(['event_id', 'areaperil_id', 'intensity_bin_id']).reset_index(drop=True)

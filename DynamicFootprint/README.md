@@ -33,7 +33,7 @@ A location known only to its postcode can stand anywhere in the postcode, and a 
 more than one *section* (river basin). This model shows how a blended areaperil works with a dynamic
 footprint, and the one way it goes silently wrong.
 
-**Model data.** `model_data/blended_areaperil_id.csv` defines two blended areaperils, each with
+**Model data.** `model_data/blended_areaperils.csv` defines two blended areaperils, each with
 placements in two basins:
 
 | Postcode | Blended id | Placements (weight → areaperil, section) |

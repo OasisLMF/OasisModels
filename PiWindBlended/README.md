@@ -6,7 +6,7 @@ Toy UK windstorm and storm surge model for exposures known only at postcode leve
 **blended areaperils**.
 
 > **Requires** an oasislmf with blended areaperil support (gulmc, and getmodel/gulpy for the
-> per-item marginal). An older oasislmf does not recognise `blended_areaperil_id.csv`, reads the
+> per-item marginal). An older oasislmf does not recognise `blended_areaperils.csv`, reads the
 > blended ids as cells with no hazard, and `tests/test_1` completes with zero losses, so its expected
 > results do not match.
 
@@ -51,7 +51,7 @@ it to rebuild `keys_data/`, `model_data/` and the test exposures.
 The blended and placement-scheme ids are numbered from the postcode index (scheme `k`, blended ids
 `10000+k` and `20000+k`). That is for readability only: the engine treats all of these ids as opaque.
 
-### `model_data/blended_areaperil_id.csv`
+### `model_data/blended_areaperils.csv`
 
 ```
 blended_areaperil_id,placement_scheme_id,placement_id,weight,areaperil_id
